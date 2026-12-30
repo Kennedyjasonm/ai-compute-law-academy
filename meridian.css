@@ -1,0 +1,69 @@
+#pm{--accent:var(--gold);overflow-wrap:anywhere}
+#pm :is(h1,h2,h3){text-wrap:balance}
+#pm .eyebrow{margin:0}
+.pm-strip,.pm-bottom,.pm-picks,.pm-rubric{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pm-cover h1{max-width:55%;line-height:.98}
+.pm-cover em{display:block}
+.pm-heading{padding:32px 0 10px}
+.pm-heading h1{margin:16px 0;display:flex;align-items:center;gap:18px}
+.pm-heading .pm-icon{background:var(--butter);color:#784408}
+.pm-note,#pm-save,.course-line span{color:var(--muted);font-size:13px}
+.pm-note{line-height:1.6;margin:8px 0 20px}
+#pm .tabs+p{margin-bottom:0;max-width:80ch}
+.pm-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;margin:10px 0 30px}
+.pm-map button{display:flex;align-items:center;gap:16px;padding:22px 0;text-align:left;border:none;border-bottom:1px solid var(--line);border-radius:0;font-size:17px;letter-spacing:-.02em}
+.pm-map button:hover{background:white}
+.pm-map small{display:block;font-size:13px;font-weight:400;margin-top:4px;letter-spacing:0}
+.pm-map b{font-weight:500}
+.pm-map [aria-current]{color:var(--gold);border-color:var(--gold)}
+#pm article{margin:32px auto;max-width:790px}
+#pm article h2{margin:32px 0 16px}
+#pm article h3{margin:22px 0 8px}
+.pm-prose{max-width:65ch;margin:24px auto;font:19px/1.7 Georgia,serif}
+.pm-prose p:last-of-type{background:#fff8eb;padding:20px;border-radius:15px}
+.pm-letter{padding:clamp(18px,3vw,42px);border-radius:20px;background:#f8f8fc;margin:18px 0 36px;font:19px/1.6 Georgia,serif}
+.pm-letter .eyebrow{font-family:var(--sans)}
+#pm :is(.pm-letter,.pm-turn,.pm-result) :is(h2,h3):first-child{margin-top:0}
+#pm .pm-field{display:block;margin:18px 0;font:600 15px/1.55 Arial}
+#pm textarea{margin-top:8px;font:16px/1.55 Arial;display:block;min-height:95px}
+.pm-turn{border-top:1px solid var(--line);padding:22px 0}
+.pm-turn [data-interview]{font:21px/1.3 Georgia;text-align:left;background:none;border:none;padding:6px 0}
+.pm-turn [data-interview]:before{content:'＋ ';color:var(--gold)}
+.pm-turn [aria-expanded=true]:before{content:'− '}
+.pm-turn p{margin:12px 0}
+.pm-bottom{border-top:1px solid var(--ink);padding:18px 0;margin:25px 0}
+.pm-picks{justify-content:start;margin:18px 0}
+#pm button[aria-pressed=true]{background:var(--navy);color:white}
+.pm-diagram{background:#f5f3ff;border-radius:20px;padding:14px}
+.pm-diagram svg{display:block;max-width:620px;margin:auto;fill:#fff;stroke:#a7a0dd;stroke-width:1.5}
+.pm-diagram text{font:18px Arial;fill:var(--ink);stroke:none;text-anchor:middle}
+.pm-diagram path{fill:none}
+[data-layer="0"] .part0,[data-layer="1"] .part1,[data-layer="2"] .part2,[data-layer="3"] .part3{fill:#ffe4b2;stroke:#f9a863;stroke-width:3}
+.pm-range{display:block;font-weight:bold;margin:20px 0}
+.pm-range input{width:100%;display:block;accent-color:var(--gold);margin:12px 0}
+.pm-result{border-radius:16px;background:#f3f1ff;padding:20px;margin:18px 0}
+.pm-result p:last-child{margin-bottom:0}
+.pm-values{display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap;padding-bottom:18px}
+.pm-values div{font-size:13px}
+.pm-values b{display:block;font:26px Georgia}
+#pm select{padding:8px;max-width:100%;background:white;color:var(--ink);border:1px solid var(--line)}
+.pm-turn select{display:block;margin:10px 0}
+#pm fieldset{min-width:0;border:0;padding:10px 0;margin:16px 0}
+#pm legend{font:21px/1.4 Georgia}
+#pm fieldset label{display:block;padding:12px;border-radius:12px;background:white;margin:6px 0;border:1px solid var(--line);cursor:pointer}
+#pm fieldset label:has(:checked){border-color:var(--navy);background:#f3f1ff}
+#pm input{accent-color:var(--green)}
+#pm [role=alert]{color:#922e17}
+.pm-rubric{padding:10px 0;border-bottom:1px solid var(--line)}
+#pm :is(input,select,textarea,summary,.pm-result){scroll-margin-top:100px}
+@media(min-width:721px) and (max-width:960px){.pm-map{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){
+ .pm-map{grid-template-columns:1fr;gap:0}
+ .pm-map button{padding:16px 0}
+ .pm-heading h1{font-size:30px;gap:12px}
+ #pm .course-line{flex-direction:column;align-items:start;gap:6px}
+ .pm-strip strong{font-size:18px}
+ #pm details{padding:12px}
+ .pm-prose,.pm-letter{font-size:17px}
+ #pm .pm-strip .eyebrow{font-size:10px}
+}

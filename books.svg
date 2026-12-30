@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" fill="none" stroke="#1c1e31" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+   <g id="book">
+     <path d="M28 104l187-60 132 45v11l-188 62L23 116Z" fill="currentColor"/>
+     <path d="M156 113l185-60v37l-185 61Z" fill="#fffdf7"/>
+     <path d="M168 121l128-42m-73 32 116-38m-180 70 154-51" stroke-width="1.3"/>
+     <path d="M28 115q-24-6-24-29 0-22 22-30L211 0l136 45v8l-188 62q-13 17 0 37v10Z" fill="currentColor"/>
+     <path d="M25 57l134 49 188-61M159 106q-17 30 0 56"/>
+     <path d="M37 62q-18 27 0 56m11-52q-18 27 0 56m82-26q-16 26 0 55m-10-59q-16 26 0 55" stroke-width="2"/>
+     <path d="M60 91l41 15m-36-3 30 11" stroke="#fff" stroke-width="4"/>
+   </g>
+   <path id="twinkle" d="M0-18Q1-2 15 0Q1 2 0 18Q-1 2-15 0Q-1-2 0-18Z"/>
+   <path id="pins" d="M-40 0V-15M-24 0V-15M-8 0V-15M8 0V-15M24 0V-15M40 0V-15"/>
+ </defs>
+ <path fill="#f1f0ff" stroke="none" d="M69 278L272 214 457 260 255 334Z"/>
+ <path fill="#ffd455" stroke="none" d="M354 8l10 37 30-24-7 38 38-8-23 30 39 10-37 15 28 27-39-1 12 36-34-19-4 39-22-33-21 33-4-41-35 19 14-37-40 1 29-27-36-15 39-10-24-30 39 8-7-38 30 25z"/>
+ <use href="#book" transform="translate(63 153)" color="#7064f4"/>
+ <g transform="translate(464 113) scale(-1 1) rotate(4 160 80)">
+   <use href="#book" color="#ff9479"/>
+ </g>
+ <use href="#book" transform="translate(45 84) rotate(-5 186 75)" color="#b7afff"/>
+ <path d="M235 218v41l17-16 18 5v-41Z" fill="#ffcc46"/>
+ <g transform="translate(222 100) rotate(-11) skewX(7)">
+   <g stroke-width="5">
+     <use href="#pins" y="-50"/><use href="#pins" transform="rotate(90) translate(0 -50)"/>
+     <use href="#pins" transform="rotate(180) translate(0 -50)"/><use href="#pins" transform="rotate(-90) translate(0 -50)"/>
+   </g>
+   <rect x="-53" y="-47" width="106" height="106" rx="14" fill="#1c1e31"/>
+   <rect x="-53" y="-53" width="106" height="106" rx="14" fill="#91e6c6"/>
+   <rect x="-37" y="-37" width="74" height="74" rx="8" fill="white"/>
+   <path d="M-16-3h32M-20 18h40M0-19v37M-16-3v-6h32v6M-16-9l-9 17q9 9 18 0zm32 0L7 8q9 9 18 0Z" stroke-width="2.8" fill="#ffe287"/>
+   <circle cy="-12" r="4" fill="#1c1e31"/>
+ </g>
+ <path d="M103 84Q59 9 46 46c-8 27 56 11 57-27M404 262q-3 42 21 11t22 18" stroke="#6155ea" stroke-width="4"/>
+ <use href="#twinkle" x="140" y="37" fill="#ff967a"/>
+ <use href="#twinkle" x="33" y="182" fill="#ffe287"/>
+ <use href="#twinkle" x="440" y="125" fill="#b7afff"/>
+ <path d="M43 299l16-17m-1 25 10-18M22 108l18 7M32 91l15 12" stroke-width="3.5"/>
+</svg>

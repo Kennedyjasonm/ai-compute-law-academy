@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 310" stroke="#1c1e31" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="2.6">
+ <defs>
+  <g id="rack">
+   <path d="M62 68L221 0l154 58-154 70Z" fill="currentColor"/>
+   <path d="M62 68v32l159 61v-33Z" fill="#24253b"/>
+   <path d="M221 128l154-70v33l-154 70Z" fill="currentColor"/>
+   <path d="M244 134l48-22M244 141l48-22" stroke-width="2"/>
+   <path d="M81 91l51 20" stroke="white" stroke-width="4"/>
+   <circle cx="325" cy="98" r="5" fill="white"/><circle cx="344" cy="89" r="5" fill="#ffcd47"/>
+  </g>
+  <path id="star" d="M0-23Q2-2 19 0Q2 2 0 23Q-2 2-19 0Q-2-2 0-23Z"/>
+ </defs>
+ <path fill="#f1f0ff" stroke="none" d="M19 235L208 143 409 224 215 307Z"/>
+ <circle cx="309" cy="108" r="94" fill="#ffd04d" stroke="none"/>
+ <use href="#rack" y="136" color="#ff9479"/>
+ <use href="#rack" y="84" color="#91e6c6"/>
+ <use href="#rack" y="32" color="#b7afff"/>
+ <g transform="matrix(1 .38 -1 .445 218 94)">
+  <rect x="-42" y="-42" width="84" height="84" rx="6" fill="#fff"/>
+  <rect x="-27" y="-27" width="54" height="54" rx="3" fill="#7464f4"/>
+  <path d="M-30-43v-18M-10-43v-18M10-43v-18M30-43v-18M-30 43v18M-10 43v18M10 43v18M30 43v18M43-30h18M43-10h18M43 10h18M43 30h18M-43-30h-18M-43-10h-18M-43 10h-18M-43 30h-18" stroke-width="4"/>
+ </g>
+ <path d="M85 101Q-20 188 38 202C145 231 446 110 412 56Q404 44 375 44" stroke="#fff" stroke-width="8"/>
+ <path d="M85 101Q-20 188 38 202C145 231 446 110 412 56Q404 44 375 44" stroke="#6553f5" stroke-width="4"/>
+ <circle cx="154" cy="198" r="12" fill="#ffce4b"/>
+ <use href="#star" x="351" y="256" fill="#9b90fe"/>
+ <use href="#star" x="77" y="43" fill="#ff9479"/>
+ <path d="M150 49l-16-24m30 16-8-28m-19 45-21-13" stroke-width="4"/>
+</svg>
