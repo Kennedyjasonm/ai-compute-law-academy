@@ -105,7 +105,16 @@ function message(body,source,student=false) {
 function coach(query) {
   message(query,null,true);
   if ($('pm') && /review my work|study next|teach the engineering|legal angle|challenge me/i.test(query)) {
-    return meridian.coachPrompt(query);
+    return seminars[week].coachPrompt(query);
+  }
+  if(week>=2){
+    const economics=seminars[week].data;
+    const terms=tokens(query);
+    const candidates=economics.terms.map(([name,,body])=>[name,body,'lab']).concat(economics.chapters.flatMap(([name,text])=>text.split('\n\n').map(body=>[name,body,'lecture'])));
+    const score=([name,body])=>terms.reduce((n,w)=>n+(tokens(name).includes(w)?4:tokens(body).includes(w)?1:0),0);
+    const match=candidates.sort((a,b)=>score(b)-score(a))[0];
+    if(!score(match))return message('Try a term from this week, such as '+economics.terms[0][0]+'.');
+    return message(match[1],{m:{n:week},title:match[0],section:match[2]});
   }
   const m=M[topic-1], answer=state.answers[topic];
   const missed=answer?.graded && m.quiz.find((q,i)=>answer.quiz[i]!==q.correct);
@@ -171,8 +180,8 @@ async function askModel(query){
       if(!current()) return created.destroy();
       session=created;
     }
-    const response=await session.prompt(JSON.stringify({question:query,week:n,scoreOutOfFour:progress,lesson:M[n-1].law,engineering:M[n-1].engineering,related:d?.body}));
-    if(current()) message(response,d);
+    const response=await session.prompt(JSON.stringify({question:query,week:n,...(n>=2?{exercise:tab,course:seminars[n].data.intro,terms:seminars[n].data.terms,related:seminars[n].data.chapters.find(([title,body])=>tokens(query).some(t=>tokens(title).includes(t)))?.[1]}:{scoreOutOfFour:progress,lesson:M[n-1].law,engineering:M[n-1].engineering,related:d?.body})}));
+    if(current()) message(response,n>=2?{m:{n},title:"Study guide",section:"lecture"}:d);
   } catch {
     if(current()) message('Local AI unavailable. Switch off on-device AI to search lessons.');
   } finally {

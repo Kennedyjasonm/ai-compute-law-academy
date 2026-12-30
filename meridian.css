@@ -19,8 +19,11 @@
 #pm article{margin:32px auto;max-width:790px}
 #pm article h2{margin:32px 0 16px}
 #pm article h3{margin:22px 0 8px}
+.pm-prose details{background:#f2f9f6;border-color:#c7e6d7}
+.pm-prose summary{font:600 16px/1.5 var(--sans)}
+.pm-key{font:18px/1.6 Georgia,serif}
 .pm-prose{max-width:65ch;margin:24px auto;font:19px/1.7 Georgia,serif}
-.pm-prose p:last-of-type{background:#fff8eb;padding:20px;border-radius:15px}
+.pm-prose > p:last-of-type{background:#fff8eb;padding:20px;border-radius:15px}
 .pm-letter{padding:clamp(18px,3vw,42px);border-radius:20px;background:#f8f8fc;margin:18px 0 36px;font:19px/1.6 Georgia,serif}
 .pm-letter .eyebrow{font-family:var(--sans)}
 #pm :is(.pm-letter,.pm-turn,.pm-result) :is(h2,h3):first-child{margin-top:0}
@@ -67,3 +70,27 @@
  .pm-prose,.pm-letter{font-size:17px}
  #pm .pm-strip .eyebrow{font-size:10px}
 }
+.case-clock{background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 24px;border-radius:18px;scroll-margin-top:120px}
+.case-clock b{font-size:20px;letter-spacing:-.03em}
+.case-clock span{color:#ffe0a1}
+.consequence{background:var(--lilac);border-radius:14px;padding:18px;font:16px/1.6 var(--sans)}
+.consequence strong{display:block;color:var(--gold);margin-bottom:4px}
+.option-ledger{border-left:4px solid #ffac8b;padding-left:18px;margin:25px 0}
+.instruction{border-top:1px solid var(--line);padding:8px 0 22px}
+.instruction:has(:disabled){color:var(--muted)}
+.instruction button:enabled,.price-chart .price-line:first-child .price-track div{background:var(--gold);color:white}
+.price-line{padding:12px 0}
+.price-track{margin:8px 0;background:white;overflow:hidden;border-radius:10px}
+.price-track div{height:12px;background:#20a787;border-radius:10px}
+.price-line:last-child .price-track div{background:#fc956b}
+.semester{margin:44px 0}
+.semester h2{margin:10px 0 14px}
+.syllabus{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.syllabus button{display:flex;gap:14px;align-items:center;padding:20px 0;text-align:left;border-radius:0;border:0;border-bottom:1px solid var(--line);font-size:16px;letter-spacing:-.015em}
+.syllabus span{color:#5544c9;background:#f1eeff;padding:8px;border-radius:12px}
+.semester:nth-of-type(3) span{color:#944127;background:#ffebe1}
+.semester:nth-of-type(4) span{color:#126454;background:#d8f8ed}
+.semester:nth-of-type(5) span{color:#864d16;background:#fff2cc}
+.syllabus small{color:var(--muted);margin-left:auto}
+.volumes{display:grid;gap:10px;padding:22px 0}
+@media(max-width:800px){.syllabus{grid-template-columns:1fr}.pm-cover h1{max-width:100%}}

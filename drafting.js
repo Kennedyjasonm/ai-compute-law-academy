@@ -57,6 +57,7 @@ const drafting = (() => {
   }
   async function open(field){
     target=field;
+    panel.querySelector('.eyebrow').textContent='Week '+week+' · Writing practice';
     copy.value=field.value;
     $('original-copy').textContent=field.value||'No answer yet.';
     $('direction').value='';
@@ -89,19 +90,39 @@ const drafting = (() => {
   };
   function context(){
     const key=target.dataset.pmField||target.dataset.answer||target.id;
-    const label=target.closest('label')?.firstChild.textContent||target.getAttribute('aria-label')||'Week 1 response';
+    const label=target.closest('label')?.firstChild.textContent||target.getAttribute('aria-label')||'Week '+week+' response';
     const chapter=/^study(\d+)$/.exec(key);
-    const facts=chapter ? meridianMaterial.chapters[Number(chapter[1])][1].split('Exercise •').pop()
+    const facts=chapter ? seminars[week].data.chapters[Number(chapter[1])][1].split('Exercise •').pop()
       : target.closest('.pm-turn')?.querySelector('blockquote')?.textContent
         || target.closest('.file')?.querySelector('blockquote')?.textContent
+        || (key.startsWith('dispatch')?document.querySelector('article > .pm-letter')?.innerText:'')
         || (tab==='incident'?document.querySelector('.pm-letter')?.innerText:'')
-        || (tab==='order'||tab==='memo'?meridianMaterial.order.map(row=>row[1]).join(' '):'')
+        || (tab==='order'||tab==='memo'?seminars[week].data.order.map(row=>row[1]).join(' '):'')
         || (tab==='practice'?M[0].case:'');
     return {key,label,facts};
   }
   function guided(action,text){
     const {key,facts}=context();
     if(action==='hint'||!text){
+      if(week>2){
+        const d=matters[week];
+        if(key.startsWith('study'))return facts;
+        if(key==='labnote')return 'Test '+d.equation+' at '+d.base+'. What assumption makes the result usable?';
+        if(key==='classification')return d.cite+' · Does this apply directly, by analogy or as technical guidance?';
+        if(key.startsWith('why')||key.startsWith('fix'))return 'Quote the controlling phrase. Can someone comply literally and still defeat the stated objective?';
+        return 'Address '+d.owner+'. What evidence would you require, and what must stay off limits if it never arrives?';
+      }
+      if(week===2){
+        if(key.startsWith('study'))return facts;
+        if(key.startsWith('dispatch'))return 'Tell the recipient what to do now, which document you expect back and what becomes impossible if the deadline slips.';
+        if(key.startsWith('why')||key.startsWith('fix'))return [
+          'Apply the credit, then recalculate the minimum. How much does the buyer keep?',
+          'Who can refuse the next block once the notice is received?',
+          'Identify the obligor. What must actually be paid if approval never arrives?',
+          'Could an unapproved contractor see the bundle while a request is pending?'
+        ][Number(key.slice(3))];
+        return economics.hints[key]||'Name the decision you made, the deadline you lost, and the evidence required to restore authority. Who can actually bind the supplier?';
+      }
       const hints={
         request:'Choose a missing fact. Who can verify it, by what date and with which record? What changes if it arrives late?',
         mandate:'Lead with the decision you need. Name one condition for signing and one concession you could offer.',
