@@ -120,7 +120,8 @@ function workstream(d,m,{read,write,field,disclosure,link,dollars},worked){
     <p>${responses[n][1]} ${responses[n][2]}</p><p>${r[3]===0?'You obtained a conditional right. Verify satisfaction before relying on it.':r[3]===1?d.loss:'You preserved the option to renegotiate but signed no new rights.'} ${n===24?'A framework is distinct from clearance to launch.':'The next expedited review surcharge is '+money([0,25,60][r[3]])+'.'}</p>`)+
     (n<24?'<p>Next file · '+matters[n+1].request+'</p>':'<p>Reconcile the closing index in the board resolution.</p>');
   }
-  return {brief,order,lab,bargain,incident,memo:()=>finalMemo(d,m,{field,disclosure,link,read},sealed(n)?mail(turns()):'',contract())};
+  const decisionLabels=surcharge=>choices(surcharge).map(list=>list.map(row=>row[0]));
+  return {brief,order,lab,bargain,incident,decisionLabels,memo:()=>finalMemo(d,m,{field,disclosure,link,read},sealed(n)?mail(turns()):'',contract())};
 }
 
 

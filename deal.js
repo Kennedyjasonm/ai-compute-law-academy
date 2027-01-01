@@ -146,5 +146,5 @@ const dealClock = (() => {
     clock.focus({preventScroll:true});
     clock.scrollIntoView({block:'start'});
   });
-  return {current,screen,mail,blocks,amount,closed,titles,priorFees,exposure};
+  return {current,screen,mail,blocks,amount,closed,titles,priorFees,exposure,options,dispatchKey};
 })();

@@ -13,9 +13,11 @@ function createSeminar(data, number, storage) {
     ['exam','Examination',60,exam],
     ['memo','Board memorandum',90,memo]
   ];
+  let decisionLabels;
   if(followUp) {
     units.forEach((u,i)=>u[1]=data.titles[i]);
     const screens = data.screens({read:()=>read(),field:(...args)=>field(...args),disclosure:(...args)=>disclosure(...args),link:(...args)=>link(...args),dollars:v=>dollars(v),write,render});
+    decisionLabels=screens.decisionLabels;
     for(const unit of units) if(screens[unit[0]])unit[3]=screens[unit[0]];
   }
   const read = () => state[storage] || {};
@@ -60,9 +62,6 @@ function createSeminar(data, number, storage) {
   ];
   function icon(i){
     return `<span class="pm-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[i]}"/></svg></span>`;
-  }
-  function sessionLinks(){
-    return units.map(([key,title],i)=>`<button data-week="${number}" data-open-tab="${key}" ${page==='week'&&tab===key?'aria-current="page"':''}><span>${num(i)}</span>${title}</button>`).join('');
   }
   function sessionMap(key) {
     const s=read();
@@ -410,7 +409,9 @@ function createSeminar(data, number, storage) {
     if (/legal angle/i.test(query)) return respond('lecture','Who can exclude others, move the machines and substitute equipment? Use those facts to distinguish possession from permission to submit jobs. How would your remedy change if you cannot rely on Article 2?');
     if (/challenge me/i.test(query)) return respond('bargain',versions[s.deal]?'Defend this choice to the CFO: '+versions[s.deal][0]+'. Which fact would prompt you to reopen the deal?':'The supplier wants predictable revenue even if your customer delays validation. Draft a narrow extension that requires evidence of causation.');
   }
-  return {data,read,view,record,sessionMap,sessionLinks,completeUnits,coachPrompt,has:key=>key==='project'||units.some(u=>u[0]===key)};
+  if(number===1)decisionLabels=()=>[routes,versions].map(list=>list.map(row=>row[0]));
+  if(number===2)decisionLabels=()=>dealClock.options;
+  return {data,read,view,record,sessionMap,completeUnits,coachPrompt,decisionLabels,has:key=>key==='project'||units.some(u=>u[0]===key)};
  }
 const meridian=createSeminar(meridianMaterial,1,'meridian');
 const seminars={1:meridian,2:createSeminar(economics,2,'economics')};

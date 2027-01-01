@@ -10,6 +10,10 @@ Start with the opening file, lectures and problems. Read the sources, try the la
 
 Each exam has 20 items. Later exams include cumulative review. Written work uses a self-assessment rubric. Weeks 6, 12, 18 and 24 include an additional cumulative problem in the final session.
 
+## Library
+
+Open My Notebook to write a page of notes for each week and search saved work across the course. Choose a week or filter by notes, drafts, decisions, reflections or study answers. Select an entry to read it in full or return to the session. The Week 1 core notes and notebook share the same text. Progress backups include notebook entries.
+
 ## Printed volumes
 
 - [Weeks 1–2](Meridian-Study-Guide.pdf)
